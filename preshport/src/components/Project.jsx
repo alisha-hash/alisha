@@ -1,245 +1,196 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+/**
+ * PROJECTS — Editorial Overlap Layout
+ * ─────────────────────────────────────────────────────────────
+ * The Vibe: Minimal, bold, magazine-like. No boring grids.
+ * * What makes it pop:
+ * - OVERLAPPING: Text boxes overlap vertically on mobile, horizontally on desktop.
+ * - ALTERNATING: Left/Right layout flips for rhythm on larger screens.
+ * - WATERMARKS: Massive, faint numbers anchor each project seamlessly across viewports.
+ * - TYPOGRAPHY: Fluid scaling for huge, tight-tracking titles.
+ */
 
-// ✅ Full-width Project Item component
-const ProjectItem = ({ project }) => (
-  <div className="group relative bg-gradient-to-br from-white to-gray-50/80 p-8 lg:p-12 rounded-none lg:rounded-2xl border-b border-gray-200 lg:border lg:border-gray-100 hover:border-blue-200 transition-all duration-500 hover:shadow-2xl hover:shadow-blue-100/30 backdrop-blur-sm">
-    {/* Background gradient effect on hover */}
-    <div className="absolute inset-0 bg-gradient-to-r from-blue-50/50 to-purple-50/50 rounded-none lg:rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-    
-    <div className="relative flex flex-col xl:flex-row gap-8 xl:gap-12 items-start max-w-7xl mx-auto">
-      {/* Project Image with modern frame */}
-      <div className="xl:w-2/5 w-full">
-        <div className="relative overflow-hidden rounded-none lg:rounded-xl shadow-lg group-hover:shadow-xl transition-all duration-500">
-          <img
-            src={project.imageUrl}
-            alt={project.name}
-            className="w-full h-64 lg:h-80 object-cover transform group-hover:scale-105 transition-transform duration-700"
-            onError={(e) => {
-              e.target.onerror = null;
-              e.target.src = `https://placehold.co/800x500/E2E8F0/475569?text=Project+Image`;
-            }}
-          />
-          {/* Overlay gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-        </div>
-      </div>
-      
-      {/* Project Content */}
-      <div className="xl:w-3/5 w-full flex flex-col space-y-6">
-        {/* Project Header */}
-        <div>
-          <h3 className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-gray-900 to-blue-800 bg-clip-text text-transparent mb-4">
-            {project.name}
-          </h3>
-          <p className="text-gray-600 text-lg lg:text-xl leading-relaxed">
-            {project.description}
-          </p>
-        </div>
-        
-        {/* Tags with better styling */}
-        <div className="flex flex-wrap gap-3">
-          {project.tags.map((tag, index) => (
-            <span
-              key={index}
-              className="px-4 py-2 bg-gradient-to-r from-blue-100 to-purple-100 text-blue-800 text-sm font-semibold rounded-full border border-blue-200/50 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-        
-        {/* Action Buttons with modern design */}
-        <div className="flex flex-wrap gap-4 pt-4">
-          <a
-            href={project.githubLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-gray-800 to-gray-900 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 hover:from-gray-700 hover:to-gray-800"
-          >
-            <svg className="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-            </svg>
-            View Code
-            <div className="absolute inset-0 rounded-xl border-2 border-transparent bg-gradient-to-r from-blue-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          </a>
-          
-          <a
-            href={project.liveDemoLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 hover:from-blue-500 hover:to-purple-500"
-          >
-            <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-            Live Demo
-            <div className="absolute inset-0 rounded-xl border-2 border-transparent bg-gradient-to-r from-white/20 to-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-);
+import React, { useEffect } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
+import { ArrowUpRight, Github } from "lucide-react";
 
-// ✅ Full-width Pagination component
-const Pagination = ({ currentPage, totalPages, onPageChange }) => {
-  const pageNumbers = [];
-  for (let i = 1; i <= totalPages; i++) {
-    pageNumbers.push(i);
-  }
+// ── DATA ──────────────────────────────────────────────────────
+const PROJECTS = [
+  {
+    id: "01",
+    title: "Pica",
+    category: "Business Audit Platform",
+    description:
+      "A platform that helps small and big businesses know the health of their business. It also features a comprehensive dashboard for both users and administrators.",
+    stack: ["Next.js", "Tailwind", "TypeScript"],
+    image: "/pica.jpeg",
+    liveUrl: "https://pica-project1.vercel.app/",
+    githubUrl: "#",
+  },
+  {
+    id: "02",
+    title: "PopGroup Website",
+    category: "Web Application",
+    description:
+      "A dynamic blog platform that allows administrators to seamlessly post articles and content for users to discover and interact with.",
+    stack: ["Next.js", "Tailwindcss", "TypeScript"],
+    image: "/pop.jpeg",
+    liveUrl: "https://www.tabeautypoptree.com/",
+    githubUrl: "#",
+  },
+  {
+    id: "03",
+    title: "Lofte3 Event Website",
+    category: "Event Ticketing Site",
+    description:
+      "An event planning platform that empowers creators to list their upcoming events, providing users with a streamlined ticketing and booking experience.",
+    stack: ["Next.js", "GSAP", "Tailwind CSS", "Three.js"],
+    image: "/lofte3.jpeg",
+    liveUrl: "https://www.lofte.live/",
+    githubUrl: "#",
+  },
+];
+
+export default function Projects() {
+  useEffect(() => {
+    AOS.init({ duration: 1000, once: true, easing: "ease-out-cubic" });
+  }, []);
 
   return (
-    <nav id="project" className="flex justify-center items-center space-x-3 mt-12 font-inter w-full py-8 bg-gray-50/50">
-      <button
-        onClick={() => onPageChange(currentPage - 1)}
-        disabled={currentPage === 1}
-        className="px-6 py-3 rounded-xl bg-gradient-to-r from-gray-100 to-gray-50 text-gray-700 font-medium hover:from-gray-200 hover:to-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-300 shadow-lg hover:shadow-xl border border-gray-200/50 transform hover:scale-105"
-      >
-        ← Previous
-      </button>
+    <section id="project" className="relative w-full bg-white py-16 sm:py-24 lg:py-32 overflow-hidden">
       
-      {pageNumbers.map((number) => (
-        <button
-          key={number}
-          onClick={() => onPageChange(number)}
-          className={`px-5 py-3 rounded-xl font-medium transition-all duration-300 transform hover:scale-110 ${
-            currentPage === number
-              ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-2xl shadow-blue-500/25 scale-110"
-              : "bg-gradient-to-r from-gray-100 to-gray-50 text-gray-700 shadow-lg hover:shadow-xl border border-gray-200/50 hover:from-gray-200 hover:to-gray-100"
-          }`}
-        >
-          {number}
-        </button>
-      ))}
-      
-      <button
-        onClick={() => onPageChange(currentPage + 1)}
-        disabled={currentPage === totalPages}
-        className="px-6 py-3 rounded-xl bg-gradient-to-r from-gray-100 to-gray-50 text-gray-700 font-medium hover:from-gray-200 hover:to-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-300 shadow-lg hover:shadow-xl border border-gray-200/50 transform hover:scale-105"
-      >
-        Next →
-      </button>
-    </nav>
-  );
-};
+      {/* Custom Styles for Links & Hover Effects */}
+      <style>{`
+        .hover-arrow-group:hover .link-arrow {
+          transform: translate(4px, -4px);
+        }
+        .project-image-wrap:hover .project-image {
+          transform: scale(1.05);
+        }
+      `}</style>
 
-// ✅ Full-width Main Project Component
-const Project = () => {
-  const projects = useMemo(
-    () => [
-      {
-        id: "1",
-        name: "Dishcovery",
-        description: "A comprehensive recipe platform that enables users to search for diverse food recipes and contribute their own culinary creations. Features include user authentication, recipe management, and advanced search filters.",
-        imageUrl: "./dishcovery.jpg",
-        tags: ["Html", "Css", "Javascript", "Api"],
-        githubLink: "https://github.com/Ogfejiro/Dishcovery",
-        liveDemoLink: "https://dishcovery-ivory.vercel.app/",
-      },
-      {
-        id: "2",
-        name: "Portfolio website",
-        description: "A portfolio website of a web3 marketer, showcasing his project and records",
-        imageUrl: "./10x.jpg",
-        tags: ["Next.js","Tailwind CSS", "Shadcn"],
-        githubLink: "https://github.com/Ogfejiro/10Xofweb3",
-        liveDemoLink: "https://10-xofweb3.vercel.app/",
-      },
-      {
-        id: "3",
-        name: "Loanwise",
-        description: "A website thst allows loan apps check thier client credit score before borrowing them money from thier company",
-        imageUrl: "./loanwise.jpg",
-        tags: ["Next.js", "Tailwindcss", "Shadcn", "Chart.js", "API"],
-        githubLink: "https://github.com/t1-loanwise/loanwise-b-team",
-        liveDemoLink: "https://loanwise-b-team.vercel.app/",
-      },
-      {
-        id: "4",
-        name: "Gis Auto",
-        description: "A one page website for an auto business, showing everthing about the company.",
-        imageUrl: "./gis.jpg",
-        tags: ["Next.js", "TypeScript", "Tailwindcss", "AI/ML"],
-        githubLink: "https://github.com/Adufe-Obanijesu/gis",
-        liveDemoLink: "https://gis-beryl.vercel.app/",
-      },
-      // {
-      //   id: "5",
-      //   name: "Admin dashboard",
-      //   description: "An admin dashboard that shows graph and revenue details",
-      //   imageUrl: "./dashboard (2).jpg",
-      //   tags: ["Next.js",  "Tailwindcss", "Shadcn"],
-      //   githubLink: "https://github.com/yourusername/zealtaste-foods",
-      //   liveDemoLink: "https://cuisine-ncuc.vercel.app/",
-      // },
-    ],
-    []
-  );
-
-  const [currentPage, setCurrentPage] = useState(1);
-  const projectsPerPage = 3;
-
-  const totalPages = Math.ceil(projects.length / projectsPerPage);
-
-  const currentProjects = useMemo(() => {
-    const startIndex = (currentPage - 1) * projectsPerPage;
-    const endIndex = startIndex + projectsPerPage;
-    return projects.slice(startIndex, endIndex);
-  }, [currentPage, projects, projectsPerPage]);
-
-  const handlePageChange = (pageNumber) => {
-    setCurrentPage(pageNumber);
-  };
-
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/20 font-inter text-gray-900 w-full">
-      {/* Animated background elements */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200/10 rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-200/10 rounded-full blur-3xl"></div>
-      </div>
-      
-      <div className="relative z-10 w-full">
-        {/* Full-width header */}
-        <header className="w-full py-20 bg-gradient-to-r from-gray-50/80 to-blue-50/50 border-b border-gray-200/50">
-          <div className="w-full px-6 lg:px-12">
-            <h1 className="text-5xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-blue-800 to-purple-700 bg-clip-text text-transparent text-center">
-              My Projects
-            </h1>
-            <p className="text-xl lg:text-2xl text-gray-600 max-w-6xl mx-auto leading-relaxed text-center">
-              Discover my journey through innovative web development projects. 
-              Each creation represents unique challenges solved with modern technologies and clean code.
-            </p>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        
+        {/* ── HEADER ────────────────────────────────────────────── */}
+        <div className="mb-16 sm:mb-24 lg:mb-32 flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8" data-aos="fade-up">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 mb-4">
+              <span className="w-6 sm:w-8 h-[2px] bg-blue-600" />
+              <span className="text-[11px] sm:text-[12px] font-bold tracking-[0.2em] uppercase text-blue-600">
+                Selected Work
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 leading-[1.1] lg:leading-[1.05]">
+              Things I&apos;ve built. <br className="hidden sm:block"/>
+              <span className="text-gray-400">Not just designed.</span>
+            </h2>
           </div>
-        </header>
+          
+          <a href="https://github.com/yourusername" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold text-gray-900 hover:text-blue-600 transition-colors pb-2 border-b-2 border-transparent hover:border-blue-600 w-fit">
+            View full archive <ArrowUpRight size={18} />
+          </a>
+        </div>
 
-        <main className="w-full">
-          {currentProjects.length > 0 ? (
-            <div className="w-full">
-              {currentProjects.map((project) => (
-                <ProjectItem key={project.id} project={project} />
-              ))}
-            </div>
-          ) : (
-            <div className="w-full py-32 text-center bg-white">
-              <div className="text-6xl mb-4">🚧</div>
-              <p className="text-xl text-gray-600">More amazing projects coming soon!</p>
-            </div>
-          )}
+        {/* ── PROJECT LIST ──────────────────────────────────────── */}
+        <div className="flex flex-col gap-24 sm:gap-32 lg:gap-48">
+          {PROJECTS.map((project, index) => {
+            const isEven = index % 2 === 0;
 
-          {totalPages > 1 && (
-            <Pagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              onPageChange={handlePageChange}
-            />
-          )}
-        </main>
+            return (
+              <div key={project.id} className="relative group">
+                
+                {/* Huge Watermark Number */}
+                <div 
+                  className={`absolute -top-10 sm:-top-16 lg:-top-24 ${isEven ? 'right-2 lg:right-0' : 'left-2 lg:left-0'} text-[100px] sm:text-[140px] lg:text-[200px] font-bold text-gray-100/60 lg:text-gray-50 leading-none select-none -z-10`}
+                  data-aos={isEven ? "fade-left" : "fade-right"}
+                  data-aos-duration="1500"
+                >
+                  {project.id}
+                </div>
+
+                <div className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} items-center gap-0`}>
+                  
+                  {/* Image Container (Takes up 60% width on desktop) */}
+                  <div 
+                    className="w-full lg:w-[60%] relative z-10 project-image-wrap rounded-xl sm:rounded-2xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)]"
+                    data-aos="fade-up"
+                    data-aos-delay="100"
+                  >
+                    <div className="aspect-[4/3] lg:aspect-[16/10] overflow-hidden bg-gray-100">
+                      <img 
+                        src={project.image} 
+                        alt={project.title}
+                        className="w-full h-full object-cover project-image transition-transform duration-700 ease-out"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Text Container (Floating overlap on mobile, horizontal overlap on desktop) */}
+                  <div 
+                    className={`
+                      w-[92%] sm:w-[85%] lg:w-[50%] 
+                      mx-auto lg:mx-0 
+                      -mt-12 sm:-mt-16 lg:mt-0 
+                      relative z-20 
+                      ${isEven ? 'lg:-ml-[10%]' : 'lg:-mr-[10%]'} 
+                      bg-white p-6 sm:p-8 lg:p-10 
+                      shadow-2xl rounded-xl sm:rounded-2xl border border-gray-100/80
+                    `}
+                    data-aos="fade-up"
+                    data-aos-delay="300"
+                  >
+                    <p className="text-[11px] sm:text-[12px] font-bold tracking-[0.15em] uppercase text-blue-600 mb-2 sm:mb-3">
+                      {project.category}
+                    </p>
+                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 sm:mb-5 tracking-tight leading-none">
+                      {project.title}
+                    </h3>
+                    <p className="text-gray-500 text-[14px] sm:text-[15px] lg:text-[16px] leading-[1.7] sm:leading-[1.8] mb-6 sm:mb-8">
+                      {project.description}
+                    </p>
+
+                    {/* Tech Stack Chips */}
+                    <div className="flex flex-wrap gap-2 mb-6 sm:mb-8">
+                      {project.stack.map(tech => (
+                        <span key={tech} className="px-2.5 sm:px-3 py-1 bg-gray-50 text-gray-600 text-[11px] sm:text-[12px] font-semibold rounded-md border border-gray-200">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Links */}
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 pt-5 sm:pt-6 border-t border-gray-100">
+                      <a 
+                        href={project.liveUrl} 
+                        target="_blank" 
+                        rel="noreferrer"
+                        className="hover-arrow-group inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-bold text-gray-900 hover:text-blue-600 transition-colors"
+                      >
+                        View Live Project
+                        <ArrowUpRight size={18} className="link-arrow transition-transform duration-300 ease-out" />
+                      </a>
+                      
+                      <a 
+                        href={project.githubUrl} 
+                        target="_blank" 
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold text-gray-500 hover:text-gray-900 transition-colors"
+                      >
+                        <Github size={18} />
+                        Source Code
+                      </a>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Project;
+}

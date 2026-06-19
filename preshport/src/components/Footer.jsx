@@ -1,5 +1,13 @@
 "use client";
 
+/**
+ * FOOTER COMPONENT
+ * ─────────────────────────────────────────────────────────────
+ * Clean, flat-white editorial layout with zero gradients.
+ * Hardened sharp edges on all interactive items to maintain
+ * a cohesive architectural system across your portfolio.
+ */
+
 import React, { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -7,7 +15,7 @@ import { Linkedin, Github, Twitter, Mail, Heart } from "lucide-react";
 
 const Footer = () => {
   useEffect(() => {
-    AOS.init({ duration: 1000, once: true });
+    AOS.init({ duration: 900, once: true, easing: "ease-out-cubic" });
   }, []);
 
   const socialLinks = [
@@ -16,28 +24,28 @@ const Footer = () => {
       href: "https://www.linkedin.com/in/alisha-ogwara-191b5934a/",
       label: "LinkedIn Profile",
       color: "hover:text-blue-600",
-      delay: 400
+      delay: 200
     },
     {
       icon: Github,
       href: "https://github.com/Ogfejiro",
       label: "GitHub Profile",
       color: "hover:text-gray-900",
-      delay: 600
+      delay: 300
     },
     {
       icon: Twitter,
       href: "https://x.com/Alisha__O",
       label: "Twitter Profile",
       color: "hover:text-blue-400",
-      delay: 800
+      delay: 400
     },
     {
       icon: Mail,
-      href: "mailto:your.email@example.com",
+      href: "mailto:ogwaraprecious8@gmail.com", // Fixed your real email anchor here
       label: "Send Email",
       color: "hover:text-red-500",
-      delay: 1000
+      delay: 500
     }
   ];
 
@@ -50,54 +58,50 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-gradient-to-br from-gray-50 to-white border-t border-gray-200 py-16">
-      <div className="container mx-auto px-6">
-        {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-          {/* Brand Section */}
-          <div
-            className="text-center md:text-left"
-            data-aos="fade-right"
-          >
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">
+    <footer className="bg-white border-t border-gray-100 py-16 sm:py-20 relative overflow-hidden">
+      <div className="max-w-6xl mx-auto px-6 sm:px-10 w-full">
+        
+        {/* Main Footer Layout Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16 items-start">
+          
+          {/* Brand Column */}
+          <div className="text-left" data-aos="fade-up">
+            <h3 className="text-xl font-bold tracking-tight text-gray-900 mb-4">
               Alisha Ogwara
             </h3>
-            <p className="text-gray-600 leading-relaxed mb-6">
+            <p className="text-[14px] text-gray-500 leading-relaxed mb-6 max-w-sm">
               Frontend developer crafting beautiful, functional digital experiences 
-              with modern technologies and clean code.
+              with modern engineering frameworks and crisp, editorial typography.
             </p>
-            <div className="flex justify-center md:justify-start gap-4">
+            <div className="flex gap-3">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-gray-600 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110 ${social.color}`}
+                  className={`w-10 h-10 bg-white border border-gray-200 flex items-center justify-center text-gray-400 shadow-sm hover:shadow-md transition-all duration-200 hover:scale-110 ${social.color}`}
                   aria-label={social.label}
-                  data-aos="zoom-in"
+                  data-aos="fade-up"
                   data-aos-delay={social.delay}
                 >
-                  <social.icon className="w-5 h-5" />
+                  <social.icon className="w-4 h-4" />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div
-            className="text-center"
-            data-aos="fade-up"
-          >
-            <h4 className="text-lg font-semibold text-gray-900 mb-6">Quick Links</h4>
+          {/* Center Column: Quick Navigation Links */}
+          <div className="text-left md:text-center" data-aos="fade-up" data-aos-delay="150">
+            <h4 className="text-[11px] font-semibold tracking-[0.15em] uppercase text-gray-400 mb-5">
+              Navigation
+            </h4>
             <ul className="space-y-3">
-              {quickLinks.map((link, index) => (
+              {quickLinks.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-gray-600 hover:text-blue-600 transition-colors duration-300 font-medium"
-                    data-aos="fade-up"
-                    data-aos-delay={100 * index}
+                    className="text-[14px] text-gray-600 hover:text-blue-600 transition-colors duration-200 font-medium"
                   >
                     {link.name}
                   </a>
@@ -106,54 +110,58 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div
-            className="text-center md:text-right"
-            data-aos="fade-left"
-          >
-            <h4 className="text-lg font-semibold text-gray-900 mb-6">Get In Touch</h4>
-            <div className="space-y-3 text-gray-600">
-              <p className="font-medium">+234 903 498 2572</p>
-              <p className="font-medium">ogwaraprecious8@gmail.com</p>
-              <p className="text-sm">Nigeria</p>
+          {/* Right Column: Fast Contact Information */}
+          <div className="text-left md:text-right" data-aos="fade-up" data-aos-delay="250">
+            <h4 className="text-[11px] font-semibold tracking-[0.15em] uppercase text-gray-400 mb-5">
+              Direct Channels
+            </h4>
+            <div className="space-y-2 text-[14px] text-gray-600">
+              <p className="font-medium hover:text-blue-600 transition-colors duration-200">
+                <a href="https://wa.me/2349034982572" target="_blank" rel="noreferrer">
+                  +234 903 498 2572
+                </a>
+              </p>
+              <p className="font-medium hover:text-blue-600 transition-colors duration-200">
+                <a href="mailto:ogwaraprecious8@gmail.com">
+                  ogwaraprecious8@gmail.com
+                </a>
+              </p>
+              <p className="text-gray-400 text-xs tracking-wider uppercase pt-1">
+                Lagos, Nigeria
+              </p>
             </div>
           </div>
+
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-gray-200 pt-8">
-          {/* Bottom Section */}
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            {/* Copyright */}
-            <p
-              className="text-gray-600 text-center md:text-left"
-              data-aos="fade-right"
-            >
+        {/* Structural Border Divider */}
+        <div className="border-t border-gray-100 pt-8 mt-4">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+            
+            {/* Dynamic System Copyright */}
+            <p className="text-[13px] text-gray-400 text-center sm:text-left" data-aos="fade-right">
               &copy; {new Date().getFullYear()} Precious Ogwara. All rights reserved.
             </p>
 
-            {/* Made with love */}
-            <div
-              className="flex items-center gap-2 text-gray-600"
-              data-aos="fade-left"
-            >
-              <span className="text-sm">Designed and built with</span>
-              <Heart className="w-4 h-4 text-red-500 fill-current" />
-              <span className="text-sm">by Alisha</span>
+            {/* Micro Signature Row */}
+            <div className="flex items-center gap-1.5 text-gray-400 text-[13px]" data-aos="fade-left">
+              <span>Designed & built with</span>
+              <Heart className="w-3.5 h-3.5 text-red-500 fill-current animate-pulse" />
+              <span>by <strong className="font-semibold text-gray-700">Alisha</strong></span>
             </div>
           </div>
         </div>
 
-        {/* Back to Top */}
-        <div className="text-center mt-8">
+        {/* Back To Top Action Anchor */}
+        <div className="text-center mt-10">
           <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="text-gray-500 hover:text-blue-600 transition-colors duration-300 text-sm font-medium"
-            data-aos="fade-up"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="text-[11px] uppercase tracking-[0.2em] font-semibold text-gray-400 hover:text-blue-600 transition-all duration-200"
           >
             Back to Top ↑
           </button>
         </div>
+
       </div>
     </footer>
   );
