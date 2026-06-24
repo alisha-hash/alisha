@@ -14,44 +14,9 @@
 import React, { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { ArrowUpRight, Github } from "lucide-react";
-
-// ── DATA ──────────────────────────────────────────────────────
-const PROJECTS = [
-  {
-    id: "01",
-    title: "Pica",
-    category: "Business Audit Platform",
-    description:
-      "A platform that helps small and big businesses know the health of their business. It also features a comprehensive dashboard for both users and administrators.",
-    stack: ["Next.js", "Tailwind", "TypeScript"],
-    image: "/pica.jpeg",
-    liveUrl: "https://pica-project1.vercel.app/",
-    githubUrl: "#",
-  },
-  {
-    id: "02",
-    title: "PopGroup Website",
-    category: "Web Application",
-    description:
-      "A dynamic blog platform that allows administrators to seamlessly post articles and content for users to discover and interact with.",
-    stack: ["Next.js", "Tailwindcss", "TypeScript"],
-    image: "/pop.jpeg",
-    liveUrl: "https://www.tabeautypoptree.com/",
-    githubUrl: "#",
-  },
-  {
-    id: "03",
-    title: "Lofte3 Event Website",
-    category: "Event Ticketing Site",
-    description:
-      "An event planning platform that empowers creators to list their upcoming events, providing users with a streamlined ticketing and booking experience.",
-    stack: ["Next.js", "GSAP", "Tailwind CSS", "Three.js"],
-    image: "/lofte3.jpeg",
-    liveUrl: "https://www.lofte.live/",
-    githubUrl: "#",
-  },
-];
+import Link from "next/link";
+import { ArrowUpRight, Github, ArrowRight } from "lucide-react";
+import { FEATURED_PROJECTS } from "@/data/projects";
 
 export default function Projects() {
   useEffect(() => {
@@ -68,6 +33,34 @@ export default function Projects() {
         }
         .project-image-wrap:hover .project-image {
           transform: scale(1.05);
+        }
+        .view-more-btn {
+          position: relative;
+          overflow: hidden;
+          transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .view-more-btn::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+          transition: left 0.6s ease;
+        }
+        .view-more-btn:hover::before {
+          left: 100%;
+        }
+        .view-more-btn:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 20px 40px rgba(37, 99, 235, 0.3), 0 8px 16px rgba(37, 99, 235, 0.2);
+        }
+        .view-more-btn:hover .arrow-icon {
+          transform: translateX(6px);
+        }
+        .view-more-btn:active {
+          transform: translateY(-1px);
         }
       `}</style>
 
@@ -88,14 +81,14 @@ export default function Projects() {
             </h2>
           </div>
           
-          <a href="https://github.com/yourusername" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold text-gray-900 hover:text-blue-600 transition-colors pb-2 border-b-2 border-transparent hover:border-blue-600 w-fit">
+          <Link href="/projects" className="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold text-gray-900 hover:text-blue-600 transition-colors pb-2 border-b-2 border-transparent hover:border-blue-600 w-fit">
             View full archive <ArrowUpRight size={18} />
-          </a>
+          </Link>
         </div>
 
         {/* ── PROJECT LIST ──────────────────────────────────────── */}
         <div className="flex flex-col gap-24 sm:gap-32 lg:gap-48">
-          {PROJECTS.map((project, index) => {
+          {FEATURED_PROJECTS.map((project, index) => {
             const isEven = index % 2 === 0;
 
             return (
@@ -188,6 +181,21 @@ export default function Projects() {
               </div>
             );
           })}
+        </div>
+
+        {/* ── VIEW MORE PROJECTS BUTTON ─────────────────────────── */}
+        <div className="mt-20 sm:mt-28 lg:mt-36 flex justify-center" data-aos="fade-up" data-aos-delay="200">
+          <Link
+            href="/projects"
+            className="view-more-btn inline-flex items-center gap-3 px-8 sm:px-10 py-4 sm:py-5 rounded-full text-white text-[14px] sm:text-[16px] font-semibold tracking-wide shadow-lg"
+            style={{
+              background: "linear-gradient(135deg, #2563EB 0%, #1D4ED8 50%, #1E40AF 100%)",
+              boxShadow: "0 10px 30px rgba(37, 99, 235, 0.25), 0 4px 10px rgba(37, 99, 235, 0.15)",
+            }}
+          >
+            View More Projects
+            <ArrowRight size={20} className="arrow-icon transition-transform duration-300 ease-out" />
+          </Link>
         </div>
 
       </div>
