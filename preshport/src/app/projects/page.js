@@ -12,6 +12,7 @@ import React, { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Github, ArrowLeft } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import Nav from "@/components/Nav";
@@ -106,11 +107,12 @@ export default function ProjectsPage() {
                       data-aos="fade-up"
                       data-aos-delay="100"
                     >
-                      <div className="aspect-[4/3] lg:aspect-[16/10] overflow-hidden bg-gray-100">
-                        <img 
+                      <div className="aspect-[4/3] lg:aspect-[16/10] overflow-hidden bg-gray-100 relative">
+                        <Image 
                           src={project.image} 
                           alt={project.title}
-                          className="w-full h-full object-cover project-image transition-transform duration-700 ease-out"
+                          fill
+                          className="object-cover project-image transition-transform duration-700 ease-out"
                         />
                       </div>
                     </div>
